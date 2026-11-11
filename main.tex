@@ -1,0 +1,560 @@
+\documentclass[aspectratio=169]{beamer}
+
+% ============================================
+% PACOTES ADICIONAIS
+% ============================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{url}
+\usepackage{hyperref}
+\usepackage{ifthen}
+\usepackage{booktabs}
+\usepackage[english,brazilian]{babel}
+
+\graphicspath{{figures/}}
+
+% ============================================
+% VARIÁVEIS DE CONFIGURAÇÃO
+% ============================================
+
+% --- Informações do Autor ---
+\newcommand{\autorNome}{Laboratório Compartilhado de Ensino e Pesquisa em Telecomunicações (LabTelecom)}
+\newcommand{\autorEmail}{https://lab-telecom.unb.br}
+
+% --- Título e Subtítulo ---
+\newcommand{\tituloApresentacao}{LabTelecom Presentation}
+\newcommand{\subtituloApresentacao}{Activities, Infrastructure and Research Overview}
+
+% --- Idioma: 'pt' para Português ou 'en' para Inglês ---
+\newcommand{\idioma}{en}
+\AtBeginDocument{\ifthenelse{\equal{\idioma}{pt}}{}{\selectlanguage{english}}}
+
+% --- Instituição (Português) ---
+\newcommand{\universidadePT}{Universidade de Brasília}
+\newcommand{\departamentoPT}{Faculdade de Ciências e Tecnologia em Engenharias}
+\newcommand{\laboratorioPT}{Laboratório de Telecomunicações}
+
+% --- Instituição (Inglês) ---
+\newcommand{\universidadeEN}{University of Brasília}
+\newcommand{\departamentoEN}{Faculty of Sciences and Technology in Engineering}
+\newcommand{\laboratorioEN}{Telecommunications Laboratory}
+
+% --- Estilo visual: 'clean' (minimalista) ou 'classico' (Madrid) ---
+\newcommand{\estilo}{clean}
+
+% --- Data ---
+\newcommand{\dataApresentacao}{April 8, 2026}
+
+% ============================================
+% CONFIGURAÇÃO AUTOMÁTICA BASEADA NO IDIOMA
+% ============================================
+\newcommand{\institutoFinal}{%
+    \ifthenelse{\equal{\idioma}{pt}}{%
+        \universidadePT \\ \laboratorioPT%
+    }{%
+        \universidadeEN \\ \laboratorioEN%
+    }%
+}
+\newcommand{\universidadeFinal}{%
+    \ifthenelse{\equal{\idioma}{pt}}{\universidadePT}{\universidadeEN}%
+}
+\newcommand{\laboratorioFinal}{%
+    \ifthenelse{\equal{\idioma}{pt}}{\laboratorioPT}{\laboratorioEN}%
+}
+
+% ============================================
+% CARREGAR TEMPLATE UnB/LabTelecom
+% ============================================
+\ifthenelse{\equal{\estilo}{clean}}{%
+    \input{template/beamertheme-unbclean.sty}%
+}{%
+    \input{template/beamertheme-unb.sty}%
+}
+
+% ============================================
+% APLICAR CONFIGURAÇÕES AO DOCUMENTO
+% ============================================
+\title[Presentation]{\tituloApresentacao}
+\subtitle{\subtituloApresentacao}
+\author[LabTelecom]{\autorNome}
+\institute{\institutoFinal}
+\date{\dataApresentacao}
+
+% Atalhos locais
+\newcommand{\img}[2][]{\includegraphics[#1]{#2}}
+\newcommand{\legenda}[1]{{\scriptsize\color{unbmuted}#1}}
+\newcommand{\teamcard}[3]{%
+  \begin{minipage}[t]{#1}\centering
+    \includegraphics[height=2.8cm]{#2}\\[4pt]
+    {\footnotesize #3}
+  \end{minipage}}
+
+% ============================================
+% INÍCIO DO DOCUMENTO
+% ============================================
+\begin{document}
+
+% --------------------------------------------
+\begin{frame}[plain]
+\titlepage
+\end{frame}
+
+% --------------------------------------------
+\begin{frame}{Team}
+\centering
+\vspace{0.4cm}
+\teamcard{2.9cm}{team_rondineau}{\textbf{Prof. Sébastien Rondineau}\\{\color{unbmuted}Coordinator}}\hfill
+\teamcard{2.9cm}{team_araujo}{\textbf{Prof. Daniel Costa Araújo}\\{\color{unbmuted}Vice-Coordinator}}\hfill
+\teamcard{3.3cm}{ldtea}{\textbf{LDTEA}\\{\color{unbmuted}Faculdade UnB Gama}}\hfill
+\teamcard{4.3cm}{campus_gama}{\textbf{UnB Gama Campus}\\{\color{unbmuted}FCTE (formerly FGA)}}
+\par\vfill
+{\tiny\color{unbmuted}Campus photo: Beto Monteiro / UnB}
+\end{frame}
+
+% ============================================
+\section{Overview}
+% ============================================
+
+\begin{frame}{Activities Overview}
+\small
+\begin{columns}[t]
+  \column{0.48\textwidth}
+  \begin{itemize}\setlength{\itemsep}{0pt}
+    \item Communications systems
+    \item Space communications, coverage, and satellite maneuver estimation
+    \item High-speed electronics
+    \item Radio frequency microelectronics
+    \item Antennas -- radiating systems
+    \item Propagation
+    \item Radar and electronic warfare
+    \item RFID and IoT technology
+  \end{itemize}
+  \column{0.48\textwidth}
+  \begin{itemize}\setlength{\itemsep}{0pt}
+    \item Computational electromagnetism
+    \item Photonics and optronics
+    \item Signal and electromagnetic signal processing
+    \item Principal component analysis
+    \item Supervised and unsupervised machine learning
+    \item EM characterization of materials in permeability and permittivity
+    \item RF circuit characterization in Z/S parameters
+  \end{itemize}
+\end{columns}
+\end{frame}
+
+% --------------------------------------------
+\begin{frame}{Industrial Partners}
+\centering
+\vspace{0.3cm}
+\begin{tabular}{ccc}
+  \img[height=0.6cm]{logo_stellantis} \hspace{0.6cm} &
+  \img[height=1.2cm]{logo_omnisys_thales} \hspace{0.6cm} &
+  \img[height=0.5cm]{logo_tecsys} \\[0.7cm]
+  \img[height=0.7cm]{logo_clamper} \hspace{0.6cm} &
+  \img[height=0.7cm]{logo_telebras} \hspace{0.6cm} &
+  \img[height=1.3cm]{logo_autotrac} \\[0.7cm]
+  \multicolumn{3}{c}{\img[height=0.7cm]{logo_embraer}}
+\end{tabular}
+\end{frame}
+
+% --------------------------------------------
+\begin{frame}{Equipment}
+\begin{columns}[c]
+  \column{0.38\textwidth}
+  \footnotesize
+  \begin{itemize}\setlength{\itemsep}{1pt}
+    \item Vector network analyzer, 10\,MHz--20\,GHz, 4 ports + 2 extensions 55--95\,GHz
+    \item Spectrum analyzer, 10\,MHz--26.5\,GHz + extensions 55--95\,GHz
+    \item Cascade RF probe station, 4 ports
+    \item Software-defined radio, up to 6\,GHz, 2\,GHz bandwidth
+    \item 3D printing by resin and fusion
+    \item Computational cluster, 400\,GB RAM
+    \item Tools: Ansys STK, Ansys Electronics HFSS, Keysight ADS / SystemVue / EMPro, AWR Microwave, Cadence
+  \end{itemize}
+  \column{0.6\textwidth}
+  \centering
+  \img[height=1.9cm]{eq_handheld_analyzer}\hfill
+  \img[height=1.9cm]{eq_probe_station}\hfill
+  \img[height=1.9cm]{eq_cluster_rack}\\[3pt]
+  \img[height=1.0cm]{eq_sdr_rack}\hfill
+  \img[height=1.0cm]{eq_vna_portable}\hfill
+  \img[height=1.0cm]{eq_spectrum_analyzer}\\[3pt]
+  \img[width=0.6\linewidth]{eq_vna_extensions}
+\end{columns}
+\end{frame}
+
+% --------------------------------------------
+\begin{frame}{Operational Workbenches}
+\begin{columns}[c]
+  \column{0.4\textwidth}
+  \small
+  \begin{itemize}\setlength{\itemsep}{4pt}
+    \item RF radiated field characterization, near and far field
+    \item RF circuit characterization in impedance and S parameters
+    \item Characterization of dielectric and magnetic constants
+    \item Intermodulation product characterization
+    \item Noise factor characterization
+  \end{itemize}
+  \column{0.58\textwidth}
+  \centering
+  \img[height=2.6cm]{wb_far_field}\hfill
+  \img[height=2.6cm]{wb_software}\hfill
+  \img[height=2.6cm]{wb_near_field}\\[4pt]
+  \img[width=\linewidth]{wb_circuits}
+\end{columns}
+\end{frame}
+
+% --------------------------------------------
+\begin{frame}{Pro-Infra FINEP 2023}
+\vspace{0.4cm}
+\begin{block}{Electromagnetic characterization kit}
+Up to 220\,GHz, extendable to 1.5\,THz, configurable as:
+\begin{itemize}
+  \item a vector network analyzer (VNA) bench (10\,MHz--67\,GHz + 140--220\,GHz);
+  \item an intermodulation product (IMP) test bench.
+\end{itemize}
+\end{block}
+\vspace{0.3cm}
+\begin{exampleblock}{Status}
+\Large\bfseries Granted
+\end{exampleblock}
+\end{frame}
+
+% --------------------------------------------
+\begin{frame}{Pro-Infra FINEP 2024}
+\begin{columns}[c]
+  \column{0.42\textwidth}
+  \centering
+  \img[width=0.9\linewidth]{finep24_chamber_views}\\[2pt]
+  {\color{unbsecondary}\Large\bfseries Granted}
+  \column{0.56\textwidth}
+  \centering
+  \img[height=2.9cm]{finep24_layout}\\[3pt]
+  \img[height=1.9cm]{finep24_site}\hfill
+  \img[height=1.9cm]{finep24_structure}
+\end{columns}
+\end{frame}
+
+% ============================================
+\section{Ground Station Array}
+% ============================================
+
+\begin{frame}{Ground Station Array}
+\begin{columns}[c]
+  \column{0.42\textwidth}
+  \centering
+  \img[height=4.7cm]{gsa_directivity}\\
+  \legenda{Directivity for east-descending passes}
+  \column{0.56\textwidth}
+  \centering
+  \img[height=2.5cm]{gsa_aerial}\\[4pt]
+  \begin{minipage}[c]{0.4\linewidth}
+    \img[height=2.3cm]{gsa_coverage}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.56\linewidth}
+    \small
+    \begin{itemize}\setlength{\itemsep}{2pt}
+      \item Mobile antennas with electronically controlled azimuth and elevation
+      \item 16 $\times$ 2.5\,m-diameter parabolas
+      \item Coverage, trajectory
+    \end{itemize}
+  \end{minipage}
+\end{columns}
+\end{frame}
+
+% --------------------------------------------
+\begin{frame}{Ground Station Main Feeder}
+\centering
+\img[height=1.9cm]{feeder_housing}\hfill
+\img[height=1.9cm]{feeder_top}\hfill
+\img[height=1.9cm]{feeder_pcb}\hfill
+\img[height=1.9cm]{feeder_measurement}\\[4pt]
+\begin{minipage}[c]{0.28\linewidth}\centering
+  \img[height=2.3cm]{feeder_bench}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.22\linewidth}\centering
+  \img[height=2.3cm]{feeder_exploded}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.46\linewidth}\centering
+  \img[height=2.3cm]{feeder_bandwidth}\\
+  {\color{unbprimary}\bfseries BW = 65\%}
+\end{minipage}
+\end{frame}
+
+% --------------------------------------------
+\begin{frame}{UWB Feeder}
+\begin{columns}[c]
+  \column{0.35\textwidth}
+  \centering
+  \img[width=0.85\linewidth]{uwb_spiral}\\[4pt]
+  \begin{block}{}
+  \centering Absorbing cavity-backed spiral UWB antenna
+  \end{block}
+  \column{0.63\textwidth}
+  \centering
+  \img[height=2.6cm]{uwb_sparam}\\
+  \img[height=2.6cm]{uwb_axial_ratio}
+\end{columns}
+\end{frame}
+
+% --------------------------------------------
+\begin{frame}{DOA / Ground Station}
+\centering
+\begin{minipage}[t]{0.49\linewidth}\centering
+  {\small\bfseries No FDM}\\
+  \img[height=2.3cm]{doa_nofdm_azimuth}\hfill
+  \img[height=2.3cm]{doa_nofdm_zenith}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}\centering
+  {\small\bfseries FDM processing}\\
+  \img[height=2.3cm]{doa_fdm_azimuth}\hfill
+  \img[height=2.3cm]{doa_fdm_zenith}
+\end{minipage}\\[4pt]
+\begin{minipage}[c]{0.45\linewidth}\centering
+  \img[height=1.9cm]{doa_music_svd}\hfill
+  \img[height=1.9cm]{doa_music_past}\\
+  \legenda{MUSIC scan through SVD (left) and PAST (right)}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.52\linewidth}
+  \small
+  \begin{itemize}\setlength{\itemsep}{2pt}
+    \item Low Earth orbit satellite communications
+    \item Direction-of-arrival (DOA) estimation $[\theta_i,\ \varphi_i]$
+    \item Large-spacing planar arrays ($d_{x,y} > \lambda/2$)
+  \end{itemize}
+\end{minipage}
+\end{frame}
+
+% --------------------------------------------
+\begin{frame}{Interferometry / Ground Station}
+\begin{columns}[c]
+  \column{0.5\textwidth}
+  \centering
+  \img[height=4.6cm]{interf_deltav}
+  \column{0.48\textwidth}
+  \begin{block}{}
+    Coverage, trajectory, and maneuver analysis (JCO)
+  \end{block}
+  \vspace{0.3cm}
+  \centering
+  \img[height=3.0cm]{interf_aerial}
+\end{columns}
+\end{frame}
+
+% ============================================
+\section{Material Science}
+% ============================================
+
+\begin{frame}{Reconfigurable Liquid Crystal Components}
+\framesubtitle{RF/microwave devices}
+\centering
+\img[height=5.0cm]{liquid_crystal}
+\end{frame}
+
+% --------------------------------------------
+\begin{frame}{Metallic Deposition on Polymer Waveguides}
+\framesubtitle{Deposition of metallic compounds on polymer waveguide structures}
+\centering
+\img[height=5.0cm]{deposition}
+\end{frame}
+
+% --------------------------------------------
+\begin{frame}{Dielectric Lenses}
+\begin{columns}[c]
+  \column{0.44\textwidth}
+  \centering
+  \img[height=1.6cm]{lens_feed}\hfill
+  \img[height=1.6cm]{lens_prototype}\hfill
+  \img[height=1.6cm]{lens_simulation}\\[4pt]
+  \img[height=3.5cm]{lens_printed}
+  \column{0.54\textwidth}
+  \centering
+  \img[height=5.0cm]{lens_theory}
+\end{columns}
+\end{frame}
+
+% ============================================
+\section{Ku-Band Satellite Communications}
+% ============================================
+
+\begin{frame}{Ku-Band Satellite Communications}
+\centering
+\begin{minipage}[c]{0.32\linewidth}\centering
+  \img[height=2.6cm]{ku_board}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.32\linewidth}\centering
+  \img[height=2.6cm]{ku_pcb_layout}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.32\linewidth}\centering
+  \img[height=2.6cm]{ku_feed_network}
+\end{minipage}\\[4pt]
+\begin{minipage}[c]{0.49\linewidth}\centering
+  \img[height=2.6cm]{ku_lens_diagram}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.49\linewidth}\centering
+  \img[height=2.6cm]{ku_antenna_array}
+\end{minipage}
+\end{frame}
+
+% ============================================
+\section{EM Information Processing}
+% ============================================
+
+\begin{frame}{Information in the Deep Physical Layer}
+\centering
+\img[height=5.1cm]{deep_physical_layer}
+\end{frame}
+
+% --------------------------------------------
+\begin{frame}{Space-Time Algebra}
+\begin{columns}[c]
+  \column{0.54\textwidth}
+  \footnotesize
+  \setlength{\abovedisplayskip}{2pt}\setlength{\belowdisplayskip}{0pt}
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}
+  \begin{block}{Geometric product and basis}
+  \vspace{-0.9\baselineskip}
+  \begin{gather*}
+    ab = a\cdot b + a\wedge b\\
+    \gamma_0^2 = 1,\quad \gamma_0\cdot\gamma_i = 0,\quad \gamma_i\cdot\gamma_j = -\delta_{ij}\\
+    R\gamma_i R^\dagger = \gamma\left(1-\frac{\vec v}{c}\right)\gamma_i \equiv \gamma_i'
+  \end{gather*}
+  \end{block}
+  \begin{block}{Maxwell's equations}
+  \centering\scriptsize
+  $\displaystyle\begin{aligned}
+    \nabla\cdot\mathbf{E} &= \tfrac{1}{c\epsilon_0}\,c\rho\\
+    \nabla\times c\mathbf{B} - \tfrac{\partial}{\partial ct}\mathbf{E} &= \tfrac{1}{c\epsilon_0}\,\mathbf{j}\\
+    \nabla\cdot c\mathbf{B} &= 0\\
+    \nabla\times\mathbf{E} + \tfrac{\partial}{\partial ct}c\mathbf{B} &= 0
+  \end{aligned}$
+  \hfill$\Longleftrightarrow$\hfill
+  $\displaystyle\begin{gathered}
+    \nabla F = \tfrac{1}{c\epsilon_0}\,J\\
+    F = \gamma_0\,(\mathbf{E} + I c\mathbf{B})\\
+    J = c\rho\,\gamma_0 - j^k\gamma_k
+  \end{gathered}$
+  \end{block}
+  \column{0.42\textwidth}
+  \centering
+  \img[height=2.8cm]{sta_globe}\\[4pt]
+  \begin{itemize}
+    \item Astrodynamics
+    \item Relativistic Doppler compensation
+    \item EM modeling
+  \end{itemize}
+\end{columns}
+\end{frame}
+
+% ============================================
+\section{ADAS W-Band Radar}
+% ============================================
+
+\begin{frame}{RF Front End}
+\begin{columns}[c]
+  \column{0.4\textwidth}
+  \centering
+  \img[width=\linewidth]{adas_scenario}
+  \column{0.58\textwidth}
+  \centering
+  \img[width=\linewidth]{adas_block_diagram}
+\end{columns}
+\end{frame}
+
+% --------------------------------------------
+\begin{frame}{Geodesic Lens as a Beamformer}
+\framesubtitle{Vertical-feed PMFE lens}
+\centering
+\img[height=4.6cm]{geodesic_lens_views}
+\end{frame}
+
+% --------------------------------------------
+\begin{frame}{Geodesic Lens as a Beamformer}
+\framesubtitle{Scan-loss reduction and side-lobe aperture}
+\centering
+\img[height=4.6cm]{geodesic_lens_results}
+\end{frame}
+
+% --------------------------------------------
+\begin{frame}{Rotman Lens as a Beamformer}
+\begin{columns}[c]
+  \column{0.36\textwidth}
+  \begin{block}{Specifications}
+  \footnotesize
+  \begin{itemize}\setlength{\itemsep}{1pt}
+    \item 40 to 60 degrees of coverage
+    \item Lens size: $7\lambda_0$ (27.3\,mm / 10.7\,in)
+    \item 76 to 81\,GHz
+    \item Lens manufactured in a metal cavity
+  \end{itemize}
+  \end{block}
+  \centering
+  \img[height=1.9cm]{rotman_photo}
+  \column{0.62\textwidth}
+  \centering
+  \img[width=\linewidth]{rotman_results}
+\end{columns}
+\end{frame}
+
+% --------------------------------------------
+\begin{frame}{Data Acquisition \& Processing}
+\begin{columns}[c]
+  \column{0.28\textwidth}
+  \centering
+  \img[width=\linewidth]{daq_setup}
+  \column{0.7\textwidth}
+  \small
+  Development of algorithms for automotive radar metrics, including range,
+  velocity, direction of arrival (DOA), and calibration.\par\vspace{4pt}
+  \centering
+  \img[width=\linewidth]{daq_algorithms_plots}
+\end{columns}
+\end{frame}
+
+% --------------------------------------------
+\begin{frame}{RF Front End}
+\centering
+\img[height=2.55cm]{rffe_photo_lab}\hspace{0.4cm}
+\img[height=2.55cm]{rffe_photo_stellantis}\\[4pt]
+\img[height=2.55cm]{rffe_board_lab}\hspace{0.4cm}
+\img[height=2.55cm]{rffe_board_stellantis}
+\end{frame}
+
+% ============================================
+\section{Patents}
+% ============================================
+
+\begin{frame}{Patents}
+\vspace{0.5cm}
+\begin{columns}[t]
+  \column{0.46\textwidth}
+  \begin{block}{February 2026}
+  \large\bfseries 6 patent deposits at INPI
+  \end{block}
+  \column{0.46\textwidth}
+  \begin{exampleblock}{As of today}
+  \large\bfseries 2 patents under preparation
+  \end{exampleblock}
+\end{columns}
+\end{frame}
+
+% --------------------------------------------
+\begin{frame}{Thank You}
+\begin{center}
+\Large Any questions?
+
+\vspace{1cm}
+\normalsize
+\url{https://lab-telecom.unb.br}
+
+\vspace{0.5cm}
+\textbf{\laboratorioFinal}\\
+\universidadeFinal
+\end{center}
+\end{frame}
+
+\end{document}
