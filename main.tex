@@ -286,22 +286,6 @@ Up to 220\,GHz, extendable to 1.5\,THz, configurable as:
 \end{frame}
 
 % --------------------------------------------
-\begin{frame}{UWB Feeder}
-\begin{columns}[c]
-  \column{0.35\textwidth}
-  \centering
-  \img[width=0.85\linewidth]{uwb_spiral}\\[4pt]
-  \begin{block}{}
-  \centering Absorbing cavity-backed spiral UWB antenna
-  \end{block}
-  \column{0.63\textwidth}
-  \centering
-  \img[height=2.6cm]{uwb_sparam}\\
-  \img[height=2.6cm]{uwb_axial_ratio}
-\end{columns}
-\end{frame}
-
-% --------------------------------------------
 \begin{frame}{DOA / Ground Station}
 \centering
 \begin{minipage}[t]{0.49\linewidth}\centering
@@ -407,47 +391,6 @@ Up to 220\,GHz, extendable to 1.5\,THz, configurable as:
 \begin{frame}{Information in the Deep Physical Layer}
 \centering
 \img[height=5.1cm]{deep_physical_layer}
-\end{frame}
-
-% --------------------------------------------
-\begin{frame}{Space-Time Algebra}
-\begin{columns}[c]
-  \column{0.54\textwidth}
-  \footnotesize
-  \setlength{\abovedisplayskip}{2pt}\setlength{\belowdisplayskip}{0pt}
-  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}
-  \begin{block}{Geometric product and basis}
-  \vspace{-0.9\baselineskip}
-  \begin{gather*}
-    ab = a\cdot b + a\wedge b\\
-    \gamma_0^2 = 1,\quad \gamma_0\cdot\gamma_i = 0,\quad \gamma_i\cdot\gamma_j = -\delta_{ij}\\
-    R\gamma_i R^\dagger = \gamma\left(1-\frac{\vec v}{c}\right)\gamma_i \equiv \gamma_i'
-  \end{gather*}
-  \end{block}
-  \begin{block}{Maxwell's equations}
-  \centering\scriptsize
-  $\displaystyle\begin{aligned}
-    \nabla\cdot\mathbf{E} &= \tfrac{1}{c\epsilon_0}\,c\rho\\
-    \nabla\times c\mathbf{B} - \tfrac{\partial}{\partial ct}\mathbf{E} &= \tfrac{1}{c\epsilon_0}\,\mathbf{j}\\
-    \nabla\cdot c\mathbf{B} &= 0\\
-    \nabla\times\mathbf{E} + \tfrac{\partial}{\partial ct}c\mathbf{B} &= 0
-  \end{aligned}$
-  \hfill$\Longleftrightarrow$\hfill
-  $\displaystyle\begin{gathered}
-    \nabla F = \tfrac{1}{c\epsilon_0}\,J\\
-    F = \gamma_0\,(\mathbf{E} + I c\mathbf{B})\\
-    J = c\rho\,\gamma_0 - j^k\gamma_k
-  \end{gathered}$
-  \end{block}
-  \column{0.42\textwidth}
-  \centering
-  \img[height=2.8cm]{sta_globe}\\[4pt]
-  \begin{itemize}
-    \item Astrodynamics
-    \item Relativistic Doppler compensation
-    \item EM modeling
-  \end{itemize}
-\end{columns}
 \end{frame}
 
 % ============================================
